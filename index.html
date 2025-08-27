@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Clinic Vidin</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; color: #333; }
+    header { background: #ffcc00; padding: 40px 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 3rem; color: #222; }
+    header p { font-size: 1.2rem; color: #444; }
+    nav {
+      display: flex; 
+      justify-content: center; 
+      gap: 20px; 
+      background: #333; 
+      padding: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav a { color: #fff; text-decoration: none; font-size: 1.1rem; }
+    .lang-switcher {
+      margin-left: auto;
+      display: flex;
+      gap: 10px;
+    }
+    .lang-btn {
+      background: #007bff; 
+      border: none; 
+      padding: 6px 12px; 
+      color: white; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+    .lang-btn:hover {
+      background: #0056b3;
+    }
+    section { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .service { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .service h3 { margin-top: 0; color: #ffcc00; }
+    .upload-btn { display: inline-block; padding: 12px 24px; background: #007bff; color: #fff; border: none;
+                  font-size: 1rem; border-radius: 5px; cursor: pointer; transition: background 0.3s; }
+    .upload-btn:hover { background: #0056b3; }
+    footer { text-align: center; background: #222; color: #ccc; padding: 20px; margin-top: 40px; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.5rem; }
+      nav { flex-direction: column; gap: 10px; }
+      .lang-switcher { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="title">Car Clinic Vidin</h1>
+    <p id="subtitle">Your trusted auto service center in Vidin, Bulgaria</p>
+  </header>
+
+  <nav>
+    <a href="#services" id="nav-services">Services</a>
+    <a href="#contact" id="nav-contact">Contact</a>
+    <a href="#photos" id="nav-photos">Photos</a>
+
+    <div class="lang-switcher" aria-label="Language Switcher">
+      <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" onclick="setLanguage('bg')">BG</button>
+      <button class="lang-btn" onclick="setLanguage('ro')">RO</button>
+      <button class="lang-btn" onclick="setLanguage('tr')">TR</button>
+    </div>
+  </nav>
+
+  <section id="services">
+    <h2 id="services-title">Our Services</h2>
+    <div class="services">
+      <div class="service">
+        <h3 id="service-diagnostics-title">Car Diagnostics</h3>
+        <p id="service-diagnostics-desc">We diagnose and troubleshoot vehicle issues using modern equipment—quickly and accurately.</p>
+      </div>
+      <div class="service">
+        <h3 id="service-oil-title">Oil Change</h3>
+        <p id="service-oil-desc">High-quality oil and filter replacement to keep your engine healthy and running smoothly.</p>
+      </div>
+      <div class="service">
+        <h3 id="service-repairs-title">General Repairs</h3>
+        <p id="service-repairs-desc">Brakes, suspension, electrical systems — expert repairs without engine work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 id="contact-title">Contact & Working Hours</h2>
+    <p id="contact-address"><strong>Address:</strong> бул. „Панония“ 19, Vidin, Bulgaria</p>
+    <p id="contact-phone"><strong>Phone:</strong> +359 98 833 0979</p>
+    <p id="contact-hours"><strong>Working Hours:</strong><br>
+      Mon–Fri: 09:00–18:00<br>
+      Sat: 08:00–14:00<br>
+      Sun: Closed
+    </p>
+    <iframe src="https://maps.google.com/maps?q=бул.%20Панония%2019%20Видин&amp;z=15&amp;output=embed"
+            width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-label="Map location"></iframe>
+  </section>
+
+  <section id="photos">
+    <h2 id="photos-title">Gallery</h2>
+    <p id="photos-desc">Photos will appear here. You can add them anytime.</p>
+    <button class="upload-btn" onclick="alert('Upload functionality coming soon!')" id="photos-btn">Add / View Photos</button>
+  </section>
+
+  <footer>
+    <p id="footer-text">&copy; 2025 Car Clinic Vidin. All rights reserved.</p>
+  </footer>
+
+<script>
+  const translations = {
+    en: {
+      title: "Car Clinic Vidin",
+      subtitle: "Your trusted auto service center in Vidin, Bulgaria",
+      navServices: "Services",
+      navContact: "Contact",
+      navPhotos: "Photos",
+      servicesTitle: "Our Services",
+      serviceDiagnosticsTitle: "Car Diagnostics",
+      serviceDiagnosticsDesc: "We diagnose and troubleshoot vehicle issues using modern equipment—quickly and accurately.",
+      serviceOilTitle: "Oil Change",
+      serviceOilDesc: "High-quality oil and filter replacement to keep your engine healthy and running smoothly.",
+      serviceRepairsTitle: "General Repairs",
+      serviceRepairsDesc: "Brakes, suspension, electrical systems — expert repairs without engine work.",
+      contactTitle: "Contact & Working Hours",
+      contactAddress: "Address: бул. „Панония“ 19, Vidin, Bulgaria",
+      contactPhone: "Phone: +359 98 833 0979",
+      contactHours: "Working Hours:<br>Mon–Fri: 09:00–18:00<br>Sat: 08:00–14:00<br>Sun: Closed",
+      photosTitle: "Gallery",
+      photosDesc: "Photos will appear here. You can add them anytime.",
+      photosBtn: "Add / View Photos",
+      footerText: "© 2025 Car Clinic Vidin. All rights reserved."
+    },
+    bg: {
+      title: "КАР КЛИНИК Видин",
+      subtitle: "Вашият доверен автосервиз във Видин, България",
+      navServices: "Услуги",
+      navContact: "Контакт",
+      navPhotos: "Снимки",
+      servicesTitle: "Нашите услуги",
+      serviceDiagnosticsTitle: "Диагностика на автомобили",
+      serviceDiagnosticsDesc: "Диагностицираме и откриваме проблеми с автомобила с модерна техника — бързо и точно.",
+      serviceOilTitle: "Смяна на масло",
+      serviceOilDesc: "Висококачествена смяна на масло и филтър за дълъг живот на двигателя.",
+      serviceRepairsTitle: "Общи ремонти",
+      serviceRepairsDesc: "Спирачки, окачване, електрически системи — експертни ремонти без двигател.",
+      contactTitle: "Контакт и работно време",
+      contactAddress: "Адрес: бул. „Панония“ 19, Видин, България",
+      contactPhone: "Телефон: +359 98 833 0979",
+      contactHours: "Работно време:<br>Пон–Пет: 09:00–18:00<br>Съб: 08:00–14:00<br>Нед: Почивен ден",
+      photosTitle: "Галерия",
+      photosDesc: "Тук ще се появят снимки. Можете да ги добавяте по всяко време.",
+      photosBtn: "Добави / Виж снимки",
+      footerText: "© 2025 КАР КЛИНИК Видин. Всички права запазени."
+    },
+    ro: {
+      title: "Car Clinic Vidin",
+      subtitle: "Centrul dumneavoastră de service auto de încredere din Vidin, Bulgaria",
+      navServices: "Servicii",
+      navContact: "Contact",
+      navPhotos: "Fotografii",
+      servicesTitle: "Serviciile noastre",
+      serviceDiagnosticsTitle: "Diagnosticare auto",
+      serviceDiagnosticsDesc: "Diagnosticăm și identificăm problemele vehiculului folosind echipamente moderne — rapid și precis.",
+      serviceOilTitle: "Schimb de ulei",
+      serviceOilDesc: "Înlocuirea uleiului și filtrului de înaltă calitate pentru a menține motorul sănătos și funcțional.",
+      serviceRepairsTitle: "Reparații generale",
+      serviceRepairsDesc: "Frâne, suspensie, sisteme electrice — reparații experte fără lucrări la motor.",
+      contactTitle: "Contact și program",
+      contactAddress: "Adresă: бул. „Панония“ 19, Vidin, Bulgaria",
+      contactPhone: "Telefon: +359 98 833 0979",
+      contactHours: "Program:<br>Lun–Vin: 09:00–18:00<br>Sâm: 08:00–14:00<br>Dum: Închis",
+      photosTitle: "Galerie",
+      photosDesc: "Fotografiile vor apărea aici. Le puteți adăuga oricând.",
+      photosBtn: "Adaugă / Vezi fotografii",
+      footerText: "© 2025 Car Clinic Vidin. Toate drepturile rezervate."
+    },
+    tr: {
+      title: "Car Clinic Vidin",
+      subtitle: "Vidin, Bulgaristan’daki güvenilir oto servisiniz",
+      navServices: "Hizmetler",
+      navContact: "İletişim",
+      navPhotos: "Fotoğraflar",
+      servicesTitle: "Hizmetlerimiz",
+      serviceDiagnosticsTitle: "Araç Diagnostiği",
+      serviceDiagnosticsDesc: "Modern ekipman kullanarak araç sorunlarını hızlı ve doğru şekilde teşhis ediyoruz.",
+      serviceOilTitle: "Yağ Değişimi",
+      serviceOilDesc: "Motorunuzun sağlıklı çalışması için yüksek kaliteli yağ ve filtre değişimi.",
+      serviceRepairsTitle: "Genel Tamirler",
+      serviceRepairsDesc: "Frenler, süspansiyon, elektrik sistemleri — motor işi yapmıyoruz.",
+      contactTitle: "İletişim & Çalışma Saatleri",
+      contactAddress: "Adres: бул. „Панония“ 19, Vidin, Bulgaristan",
+      contactPhone: "Telefon: +359 98 833 0979",
+      contactHours: "Çalışma Saatleri:<br>Pzt–Cum: 09:00–18:00<br>Cmt: 08:00–14:00<br>Paz: Kapalı",
+      photosTitle: "Galeri",
+      photosDesc: "Fotoğraflar burada görünecek. İsterseniz ekleyebilirsiniz.",
+      photosBtn: "Fotoğraf Ekle / Görüntüle",
+      footerText: "© 2025 Car Clinic Vidin. Tüm hakları saklıdır."
+    }
+  };
+
+  function setLanguage(lang) {
+    document.getElementById('title').innerText = translations[lang].title;
+    document.getElementById('subtitle').innerText = translations[lang].subtitle;
+    document.getElementById('nav-services').innerText = translations[lang].navServices;
+    document.getElementById('nav-contact').innerText = translations[lang].navContact;
+    document.getElementById('nav-photos').innerText = translations[lang].navPhotos;
+    document.getElementById('services-title').innerText = translations[lang].servicesTitle;
+    document.getElementById('service-diagnostics-title').innerText = translations[lang].serviceDiagnosticsTitle;
+    document.getElementById('service-diagnostics-desc').innerText = translations[lang].serviceDiagnosticsDesc;
+    document.getElementById('service-oil-title').innerText = translations[lang].serviceOilTitle;
+    document.getElementById('service-oil-desc').innerText = translations[lang].serviceOilDesc;
+    document.getElementById('service-repairs-title').innerText = translations[lang].serviceRepairsTitle;
+    document.getElementById('service-repairs-desc').innerText = translations[lang].serviceRepairsDesc;
+    document.getElementById('contact-title').innerText = translations[lang].contactTitle;
+    document.getElementById('contact-address').innerHTML = `<strong>Address:</strong> бул. „Панония“ 19, Vidin, Bulgaria`;
+    if (lang === 'bg') {
+      document.getElementById('contact-address').innerHTML = `<strong>Адрес:</strong> бул. „Панония“ 19, Видин, България`;
+    } else if (lang === 'ro') {
+      document.getElementById('contact-address').innerHTML = `<strong>Adresă:</strong> бул. „Панония“ 19, Vidin, Bulgaria`;
+    } else if (lang === 'tr') {
+      document.getElementById('contact-address').innerHTML = `<strong>Adres:</strong> бул. „Панония“ 19, Vidin, Bulgaristan`;
+    }
+
+    document.getElementById('contact-phone').innerText = translations[lang].contactPhone;
+    document.getElementById('contact-hours').innerHTML = translations[lang].contactHours;
+    document.getElementById('photos-title').innerText = translations[lang].photosTitle;
+    document.getElementById('photos-desc').innerText = translations[lang].photosDesc;
+    document.getElementById('photos-btn').innerText = translations[lang].photosBtn;
+    document.getElementById('footer-text').innerText = translations[lang].footerText;
+  }
+
+  // Set default language to English on page load
+  window.onload = () => setLanguage('en');
+</script>
+
+</body>
+</html>
